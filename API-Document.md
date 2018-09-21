@@ -40,6 +40,7 @@
     * [.Tool](#BottosWalletSDK+Tool)
     * [.Wallet](#BottosWalletSDK+Wallet)
     * [.Contract](#BottosWalletSDK+Contract)
+    * [.setBaseUrl(baseUrl)](#BottosWalletSDK+setBaseUrl)
 
 <a name="new_BottosWalletSDK_new"></a>
 
@@ -50,7 +51,7 @@ Represents the BottosWalletSDK.
 | Param | Type | Default |
 | --- | --- | --- |
 | config | <code>Object</code> |  | 
-| [config.baseUrl] | <code>string</code> | <code>&quot;http://127.0.0.1:8689/v1&quot;</code> | 
+| [config.baseUrl] | <code>string</code> | <code>&quot;http://localhost:8689/v1&quot;</code> | 
 | [config.version] | <code>number</code> | <code>1</code> | 
 
 <a name="BottosWalletSDK+Api"></a>
@@ -77,6 +78,15 @@ See [Wallet](#Wallet).
 See [Contract](#Contract).
 
 **Kind**: instance property of [<code>BottosWalletSDK</code>](#BottosWalletSDK)  
+<a name="BottosWalletSDK+setBaseUrl"></a>
+
+### bottosWalletSDK.setBaseUrl(baseUrl)
+**Kind**: instance method of [<code>BottosWalletSDK</code>](#BottosWalletSDK)  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| baseUrl | <code>string</code> | The baseUrl used in request. |
+
 <a name="Api"></a>
 
 ## Api : <code>object</code>
