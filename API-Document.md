@@ -15,8 +15,7 @@
 <dt><a href="#Tool">Tool</a> : <code>object</code></dt>
 <dd></dd>
 <dt><a href="#Wallet">Wallet</a> : <code>object</code></dt>
-<dd><p>Wallet namespace</p>
-</dd>
+<dd></dd>
 </dl>
 
 ## Typedefs
@@ -53,6 +52,7 @@ Represents the BottosWalletSDK.
 | config | <code>Object</code> |  | 
 | [config.baseUrl] | <code>string</code> | <code>&quot;http://localhost:8689/v1&quot;</code> | 
 | [config.version] | <code>number</code> | <code>1</code> | 
+| [config.crypto] | <code>Object</code> | <code>BTCryptTool</code> | 
 
 <a name="BottosWalletSDK+Api"></a>
 
@@ -143,6 +143,44 @@ Documented as Api.getBlockHeader.
 
 ## Contract : <code>object</code>
 **Kind**: global namespace  
+
+* [Contract](#Contract) : <code>object</code>
+    * [.deployContract(param, senderInfo)](#Contract.deployContract) ⇒ <code>Promise.&lt;Object&gt;</code>
+    * [.deployABI(param, senderInfo)](#Contract.deployABI) ⇒ <code>Promise.&lt;Object&gt;</code>
+    * [.callContract(originFetchTemplate, privateKey)](#Contract.callContract) ⇒ <code>Promise.&lt;Object&gt;</code>
+
+<a name="Contract.deployContract"></a>
+
+### Contract.deployContract(param, senderInfo) ⇒ <code>Promise.&lt;Object&gt;</code>
+Deploy a contract.
+
+**Kind**: static method of [<code>Contract</code>](#Contract)  
+
+| Param | Type | Default | Description |
+| --- | --- | --- | --- |
+| param | <code>Object</code> |  |  |
+| [param.vm_type] | <code>number</code> | <code>1</code> | vm_type, now is 1. |
+| [param.vm_version] | <code>number</code> | <code>1</code> | vm_version, now is 1. |
+| param.contract_code | <code>Uint8Array</code> \| <code>ArrayBuffer</code> |  | wasm file buffer. |
+| senderInfo | <code>Object</code> |  | The sender |
+| senderInfo.account | <code>string</code> |  | sender's account |
+| senderInfo.privateKey | <code>string</code> \| <code>Uint8Array</code> |  | sender's privateKey |
+
+<a name="Contract.deployABI"></a>
+
+### Contract.deployABI(param, senderInfo) ⇒ <code>Promise.&lt;Object&gt;</code>
+Deploy an abi.
+
+**Kind**: static method of [<code>Contract</code>](#Contract)  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| param | <code>Object</code> |  |
+| param.contract_abi | <code>string</code> \| <code>Uint8Array</code> \| <code>ArrayBuffer</code> | ABI content or file buffer. |
+| senderInfo | <code>Object</code> | The sender |
+| senderInfo.account | <code>string</code> | sender's account |
+| senderInfo.privateKey | <code>string</code> \| <code>Uint8Array</code> | sender's privateKey |
+
 <a name="Contract.callContract"></a>
 
 ### Contract.callContract(originFetchTemplate, privateKey) ⇒ <code>Promise.&lt;Object&gt;</code>
@@ -161,8 +199,6 @@ Documented as Api.getBlockHeader.
 * [Tool](#Tool) : <code>object</code>
     * [.buf2hex(buffer)](#Tool.buf2hex) ⇒ <code>string</code>
     * [.getRequestParams(originFetchTemplate, privateKey)](#Tool.getRequestParams) ⇒ <code>Promise.&lt;Object&gt;</code>
-    * [.deployContract(param, senderInfo)](#Tool.deployContract) ⇒ <code>Promise.&lt;Object&gt;</code>
-    * [.deployABI(param, senderInfo)](#Tool.deployABI) ⇒ <code>Promise.&lt;Object&gt;</code>
 
 <a name="Tool.buf2hex"></a>
 
@@ -184,53 +220,21 @@ Documented as Api.getBlockHeader.
 | originFetchTemplate | [<code>originFetchTemplate</code>](#originFetchTemplate) |  |
 | privateKey | <code>string</code> \| <code>Uint8Array</code> | Your private key. |
 
-<a name="Tool.deployContract"></a>
-
-### Tool.deployContract(param, senderInfo) ⇒ <code>Promise.&lt;Object&gt;</code>
-Deploy a contract.
-
-**Kind**: static method of [<code>Tool</code>](#Tool)  
-
-| Param | Type | Default | Description |
-| --- | --- | --- | --- |
-| param | <code>Object</code> |  |  |
-| [param.vm_type] | <code>number</code> | <code>1</code> | vm_type, now is 1. |
-| [param.vm_version] | <code>number</code> | <code>1</code> | vm_version, now is 1. |
-| param.contract_code | <code>Uint8Array</code> \| <code>ArrayBuffer</code> |  | wasm file buffer. |
-| senderInfo | <code>Object</code> |  | The sender |
-| senderInfo.account | <code>string</code> |  | sender's account |
-| senderInfo.privateKey | <code>string</code> \| <code>Uint8Array</code> |  | sender's privateKey |
-
-<a name="Tool.deployABI"></a>
-
-### Tool.deployABI(param, senderInfo) ⇒ <code>Promise.&lt;Object&gt;</code>
-Deploy an abi.
-
-**Kind**: static method of [<code>Tool</code>](#Tool)  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| param | <code>Object</code> |  |
-| param.contract_abi | <code>string</code> \| <code>Uint8Array</code> \| <code>ArrayBuffer</code> | ABI content or file buffer. |
-| senderInfo | <code>Object</code> | The sender |
-| senderInfo.account | <code>string</code> | sender's account |
-| senderInfo.privateKey | <code>string</code> \| <code>Uint8Array</code> | sender's privateKey |
-
 <a name="Wallet"></a>
 
 ## Wallet : <code>object</code>
-Wallet namespace
-
 **Kind**: global namespace  
 
 * [Wallet](#Wallet) : <code>object</code>
     * [.createAccountByIntro(params)](#Wallet.createAccountByIntro) ⇒ <code>Object</code>
     * [.createKeys()](#Wallet.createKeys) ⇒ <code>Object</code>
-    * [.createAccount(params)](#Wallet.createAccount) ⇒ <code>Promise.&lt;Object&gt;</code>
     * [.createAccountWithIntro(params, referrerInfo)](#Wallet.createAccountWithIntro) ⇒ <code>Promise.&lt;Object&gt;</code>
     * [.recover(password, keyObject)](#Wallet.recover) ⇒ <code>Uint8Array</code>
     * [.getAccountInfo(account_name)](#Wallet.getAccountInfo) ⇒ <code>Promise.&lt;Object&gt;</code>
     * [.sendTransaction(params, privateKey)](#Wallet.sendTransaction) ⇒ <code>Promise.&lt;Object&gt;</code>
+    * [.stake(amount, privateKey)](#Wallet.stake) ⇒ <code>Promise.&lt;Object&gt;</code>
+    * [.unstake(amount, privateKey)](#Wallet.unstake) ⇒ <code>Promise.&lt;Object&gt;</code>
+    * [.claim(amount, privateKey)](#Wallet.claim) ⇒ <code>Promise.&lt;Object&gt;</code>
 
 <a name="Wallet.createAccountByIntro"></a>
 
@@ -252,19 +256,6 @@ Create public and private key pair
 
 **Kind**: static method of [<code>Wallet</code>](#Wallet)  
 **Returns**: <code>Object</code> - keys  
-<a name="Wallet.createAccount"></a>
-
-### Wallet.createAccount(params) ⇒ <code>Promise.&lt;Object&gt;</code>
-create account
-
-**Kind**: static method of [<code>Wallet</code>](#Wallet)  
-
-| Param | Type | Description |
-| --- | --- | --- |
-| params | <code>Object</code> | the params |
-| params.account | <code>string</code> | account |
-| params.password | <code>string</code> | password |
-
 <a name="Wallet.createAccountWithIntro"></a>
 
 ### Wallet.createAccountWithIntro(params, referrerInfo) ⇒ <code>Promise.&lt;Object&gt;</code>
@@ -312,6 +303,36 @@ register account on chain
 | params.from | <code>string</code> | 
 | params.to | <code>string</code> | 
 | params.value | <code>string</code> \| <code>number</code> | 
+| privateKey | <code>string</code> | 
+
+<a name="Wallet.stake"></a>
+
+### Wallet.stake(amount, privateKey) ⇒ <code>Promise.&lt;Object&gt;</code>
+**Kind**: static method of [<code>Wallet</code>](#Wallet)  
+
+| Param | Type |
+| --- | --- |
+| amount | <code>number</code> | 
+| privateKey | <code>string</code> \| <code>Uint8Array</code> | 
+
+<a name="Wallet.unstake"></a>
+
+### Wallet.unstake(amount, privateKey) ⇒ <code>Promise.&lt;Object&gt;</code>
+**Kind**: static method of [<code>Wallet</code>](#Wallet)  
+
+| Param | Type |
+| --- | --- |
+| amount | <code>number</code> | 
+| privateKey | <code>string</code> \| <code>Uint8Array</code> | 
+
+<a name="Wallet.claim"></a>
+
+### Wallet.claim(amount, privateKey) ⇒ <code>Promise.&lt;Object&gt;</code>
+**Kind**: static method of [<code>Wallet</code>](#Wallet)  
+
+| Param | Type |
+| --- | --- |
+| amount | <code>number</code> | 
 | privateKey | <code>string</code> \| <code>Uint8Array</code> | 
 
 <a name="functionCallback"></a>
