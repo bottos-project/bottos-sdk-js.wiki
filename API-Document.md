@@ -232,9 +232,11 @@ Deploy an abi.
     * [.recover(password, keyObject)](#Wallet.recover) ⇒ <code>Uint8Array</code>
     * [.getAccountInfo(account_name)](#Wallet.getAccountInfo) ⇒ <code>Promise.&lt;Object&gt;</code>
     * [.sendTransaction(params, privateKey)](#Wallet.sendTransaction) ⇒ <code>Promise.&lt;Object&gt;</code>
-    * [.stake(amount, privateKey)](#Wallet.stake) ⇒ <code>Promise.&lt;Object&gt;</code>
-    * [.unstake(amount, privateKey)](#Wallet.unstake) ⇒ <code>Promise.&lt;Object&gt;</code>
-    * [.claim(amount, privateKey)](#Wallet.claim) ⇒ <code>Promise.&lt;Object&gt;</code>
+    * [.stake(amount, senderInfo)](#Wallet.stake) ⇒ <code>Promise.&lt;Object&gt;</code>
+    * [.unstake(amount, senderInfo)](#Wallet.unstake) ⇒ <code>Promise.&lt;Object&gt;</code>
+    * [.claim(amount, senderInfo)](#Wallet.claim) ⇒ <code>Promise.&lt;Object&gt;</code>
+    * [.vote(delegate, senderInfo)](#Wallet.vote) ⇒ <code>Promise.&lt;Object&gt;</code>
+    * [.cancelVote(delegate, senderInfo)](#Wallet.cancelVote) ⇒ <code>Promise.&lt;Object&gt;</code>
 
 <a name="Wallet.createAccountByIntro"></a>
 
@@ -307,33 +309,63 @@ register account on chain
 
 <a name="Wallet.stake"></a>
 
-### Wallet.stake(amount, privateKey) ⇒ <code>Promise.&lt;Object&gt;</code>
+### Wallet.stake(amount, senderInfo) ⇒ <code>Promise.&lt;Object&gt;</code>
 **Kind**: static method of [<code>Wallet</code>](#Wallet)  
 
 | Param | Type |
 | --- | --- |
 | amount | <code>number</code> | 
-| privateKey | <code>string</code> \| <code>Uint8Array</code> | 
+| senderInfo | <code>Object</code> | 
+| senderInfo.account | <code>string</code> | 
+| senderInfo.privateKey | <code>string</code> \| <code>Uint8Array</code> | 
 
 <a name="Wallet.unstake"></a>
 
-### Wallet.unstake(amount, privateKey) ⇒ <code>Promise.&lt;Object&gt;</code>
+### Wallet.unstake(amount, senderInfo) ⇒ <code>Promise.&lt;Object&gt;</code>
 **Kind**: static method of [<code>Wallet</code>](#Wallet)  
 
 | Param | Type |
 | --- | --- |
 | amount | <code>number</code> | 
-| privateKey | <code>string</code> \| <code>Uint8Array</code> | 
+| senderInfo | <code>Object</code> | 
+| senderInfo.account | <code>string</code> | 
+| senderInfo.privateKey | <code>string</code> \| <code>Uint8Array</code> | 
 
 <a name="Wallet.claim"></a>
 
-### Wallet.claim(amount, privateKey) ⇒ <code>Promise.&lt;Object&gt;</code>
+### Wallet.claim(amount, senderInfo) ⇒ <code>Promise.&lt;Object&gt;</code>
 **Kind**: static method of [<code>Wallet</code>](#Wallet)  
 
 | Param | Type |
 | --- | --- |
 | amount | <code>number</code> | 
-| privateKey | <code>string</code> \| <code>Uint8Array</code> | 
+| senderInfo | <code>Object</code> | 
+| senderInfo.account | <code>string</code> | 
+| senderInfo.privateKey | <code>string</code> \| <code>Uint8Array</code> | 
+
+<a name="Wallet.vote"></a>
+
+### Wallet.vote(delegate, senderInfo) ⇒ <code>Promise.&lt;Object&gt;</code>
+**Kind**: static method of [<code>Wallet</code>](#Wallet)  
+
+| Param | Type |
+| --- | --- |
+| delegate | <code>string</code> | 
+| senderInfo | <code>Object</code> | 
+| senderInfo.account | <code>string</code> | 
+| senderInfo.privateKey | <code>string</code> \| <code>Uint8Array</code> | 
+
+<a name="Wallet.cancelVote"></a>
+
+### Wallet.cancelVote(delegate, senderInfo) ⇒ <code>Promise.&lt;Object&gt;</code>
+**Kind**: static method of [<code>Wallet</code>](#Wallet)  
+
+| Param | Type |
+| --- | --- |
+| delegate | <code>string</code> | 
+| senderInfo | <code>Object</code> | 
+| senderInfo.account | <code>string</code> | 
+| senderInfo.privateKey | <code>string</code> \| <code>Uint8Array</code> | 
 
 <a name="functionCallback"></a>
 
