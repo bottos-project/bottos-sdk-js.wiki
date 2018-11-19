@@ -145,13 +145,13 @@ Documented as Api.getBlockHeader.
 **Kind**: global namespace  
 
 * [Contract](#Contract) : <code>object</code>
-    * [.deployContract(param, senderInfo)](#Contract.deployContract) ⇒ <code>Promise.&lt;Object&gt;</code>
+    * [.deployCode(param, senderInfo)](#Contract.deployCode) ⇒ <code>Promise.&lt;Object&gt;</code>
     * [.deployABI(param, senderInfo)](#Contract.deployABI) ⇒ <code>Promise.&lt;Object&gt;</code>
     * [.callContract(originFetchTemplate, privateKey)](#Contract.callContract) ⇒ <code>Promise.&lt;Object&gt;</code>
 
-<a name="Contract.deployContract"></a>
+<a name="Contract.deployCode"></a>
 
-### Contract.deployContract(param, senderInfo) ⇒ <code>Promise.&lt;Object&gt;</code>
+### Contract.deployCode(param, senderInfo) ⇒ <code>Promise.&lt;Object&gt;</code>
 Deploy a contract.
 
 **Kind**: static method of [<code>Contract</code>](#Contract)  
@@ -164,7 +164,7 @@ Deploy a contract.
 | param.contract_code | <code>Uint8Array</code> \| <code>ArrayBuffer</code> |  | wasm file buffer. |
 | senderInfo | <code>Object</code> |  | The sender |
 | senderInfo.account | <code>string</code> |  | sender's account |
-| senderInfo.privateKey | <code>string</code> \| <code>Uint8Array</code> |  | sender's privateKey |
+| senderInfo.privateKey | <code>string</code> \| <code>Buffer</code> |  | sender's privateKey |
 
 <a name="Contract.deployABI"></a>
 
@@ -179,7 +179,7 @@ Deploy an abi.
 | param.contract_abi | <code>string</code> \| <code>Uint8Array</code> \| <code>ArrayBuffer</code> | ABI content or file buffer. |
 | senderInfo | <code>Object</code> | The sender |
 | senderInfo.account | <code>string</code> | sender's account |
-| senderInfo.privateKey | <code>string</code> \| <code>Uint8Array</code> | sender's privateKey |
+| senderInfo.privateKey | <code>string</code> \| <code>Buffer</code> | sender's privateKey |
 
 <a name="Contract.callContract"></a>
 
@@ -189,7 +189,7 @@ Deploy an abi.
 | Param | Type |
 | --- | --- |
 | originFetchTemplate | <code>Object</code> | 
-| privateKey | <code>string</code> \| <code>Uint8Array</code> | 
+| privateKey | <code>string</code> \| <code>Buffer</code> | 
 
 <a name="Tool"></a>
 
@@ -218,7 +218,7 @@ Deploy an abi.
 | Param | Type | Description |
 | --- | --- | --- |
 | originFetchTemplate | [<code>originFetchTemplate</code>](#originFetchTemplate) |  |
-| privateKey | <code>string</code> \| <code>Uint8Array</code> | Your private key. |
+| privateKey | <code>string</code> \| <code>Buffer</code> | Your private key. |
 
 <a name="Wallet"></a>
 
@@ -299,13 +299,14 @@ register account on chain
 ### Wallet.sendTransaction(params, privateKey) ⇒ <code>Promise.&lt;Object&gt;</code>
 **Kind**: static method of [<code>Wallet</code>](#Wallet)  
 
-| Param | Type |
-| --- | --- |
-| params | <code>Object</code> | 
-| params.from | <code>string</code> | 
-| params.to | <code>string</code> | 
-| params.value | <code>string</code> \| <code>number</code> | 
-| privateKey | <code>string</code> | 
+| Param | Type | Description |
+| --- | --- | --- |
+| params | <code>Object</code> |  |
+| params.from | <code>string</code> |  |
+| params.to | <code>string</code> |  |
+| params.value | <code>string</code> \| <code>number</code> |  |
+| [params.memo] | <code>string</code> | 不能超过 32 个字节，并且要过滤敏感词，这里只做长度限制 |
+| privateKey | <code>string</code> |  |
 
 <a name="Wallet.stake"></a>
 
