@@ -25,7 +25,8 @@
 <dd><p>This callback is displayed as a global member.</p>
 </dd>
 <dt><a href="#originFetchTemplate">originFetchTemplate</a> : <code>Object</code></dt>
-<dd></dd>
+<dd><p>A template used in send transaction.</p>
+</dd>
 </dl>
 
 <a name="BottosWalletSDK"></a>
@@ -95,7 +96,7 @@ See [Contract](#Contract).
 * [Api](#Api) : <code>object</code>
     * [.chain_id](#Api.chain_id)
     * [.request(url, params, [method])](#Api.request)
-    * [.getAbi(contract, [callback])](#Api.getAbi) ⇒ <code>Promise.&lt;Object&gt;</code> \| <code>undefined</code>
+    * [.getAbi(contract)](#Api.getAbi) ⇒ <code>Promise.&lt;(Object\|null)&gt;</code>
     * [.getBlockHeader([callback])](#Api.getBlockHeader) ⇒ <code>Promise.&lt;Object&gt;</code> \| <code>undefined</code>
 
 <a name="Api.chain_id"></a>
@@ -117,15 +118,14 @@ Documented as Api.chain_id
 
 <a name="Api.getAbi"></a>
 
-### Api.getAbi(contract, [callback]) ⇒ <code>Promise.&lt;Object&gt;</code> \| <code>undefined</code>
-Returns the abi. If callback is undefined, this function will return a promise.
+### Api.getAbi(contract) ⇒ <code>Promise.&lt;(Object\|null)&gt;</code>
+Returns the abi.
 
 **Kind**: static method of [<code>Api</code>](#Api)  
 
 | Param | Type | Description |
 | --- | --- | --- |
 | contract | <code>string</code> | The contract name. |
-| [callback] | [<code>functionCallback</code>](#functionCallback) | The optional callback. |
 
 <a name="Api.getBlockHeader"></a>
 
@@ -152,7 +152,7 @@ Documented as Api.getBlockHeader.
 <a name="Contract.deployCode"></a>
 
 ### Contract.deployCode(param, senderInfo) ⇒ <code>Promise.&lt;Object&gt;</code>
-Deploy a contract.
+Deploy a contract. The name of the contract is account name, and the code is expected a wasm file.
 
 **Kind**: static method of [<code>Contract</code>](#Contract)  
 
@@ -188,7 +188,7 @@ Deploy an abi.
 
 | Param | Type |
 | --- | --- |
-| originFetchTemplate | <code>Object</code> | 
+| originFetchTemplate | [<code>originFetchTemplate</code>](#originFetchTemplate) | 
 | privateKey | <code>string</code> \| <code>Buffer</code> | 
 
 <a name="Tool"></a>
@@ -198,6 +198,7 @@ Deploy an abi.
 
 * [Tool](#Tool) : <code>object</code>
     * [.buf2hex(buffer)](#Tool.buf2hex) ⇒ <code>string</code>
+    * [.getTransactionInfo(trx_hash)](#Tool.getTransactionInfo) ⇒ <code>Promise.&lt;Object&gt;</code>
     * [.getRequestParams(originFetchTemplate, privateKey)](#Tool.getRequestParams) ⇒ <code>Promise.&lt;Object&gt;</code>
 
 <a name="Tool.buf2hex"></a>
@@ -209,6 +210,15 @@ Deploy an abi.
 | Param | Type | Description |
 | --- | --- | --- |
 | buffer | <code>Uint8Array</code> | Uint8Array buffer. |
+
+<a name="Tool.getTransactionInfo"></a>
+
+### Tool.getTransactionInfo(trx_hash) ⇒ <code>Promise.&lt;Object&gt;</code>
+**Kind**: static method of [<code>Tool</code>](#Tool)  
+
+| Param | Type |
+| --- | --- |
+| trx_hash | <code>string</code> | 
 
 <a name="Tool.getRequestParams"></a>
 
@@ -383,15 +393,17 @@ This callback is displayed as a global member.
 <a name="originFetchTemplate"></a>
 
 ## originFetchTemplate : <code>Object</code>
+A template used in send transaction.
+
 **Kind**: global typedef  
 **Properties**
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
-| [originFetchTemplate.version] | <code>number</code> | <code>1</code> | Default value is 1. |
 | originFetchTemplate.sender | <code>string</code> |  | Default value is bottos. |
 | [originFetchTemplate.contract] | <code>string</code> | <code>&quot;bottos&quot;</code> | The contract. Default value is bottos. |
-| originFetchTemplate.method | <code>string</code> |  |  |
+| originFetchTemplate.method | <code>string</code> |  | Method in Abi, not required when a exteral contract is called. |
 | originFetchTemplate.param | <code>Object</code> |  |  |
+| [originFetchTemplate.version] | <code>number</code> | <code>1</code> | Default value is 1. |
 | [originFetchTemplate.sig_alg] | <code>number</code> | <code>1</code> | Default value is 1. |
 
