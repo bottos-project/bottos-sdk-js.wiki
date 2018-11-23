@@ -173,13 +173,14 @@ Deploy an abi.
 
 **Kind**: static method of [<code>Contract</code>](#Contract)  
 
-| Param | Type | Description |
-| --- | --- | --- |
-| param | <code>Object</code> |  |
-| param.contract_abi | <code>string</code> \| <code>Uint8Array</code> \| <code>ArrayBuffer</code> | ABI content or file buffer. |
-| senderInfo | <code>Object</code> | The sender |
-| senderInfo.account | <code>string</code> | sender's account |
-| senderInfo.privateKey | <code>string</code> \| <code>Buffer</code> | sender's privateKey |
+| Param | Type | Default | Description |
+| --- | --- | --- | --- |
+| param | <code>Object</code> |  |  |
+| param.contract_abi | <code>string</code> \| <code>Uint8Array</code> \| <code>ArrayBuffer</code> |  | ABI content or file buffer. |
+| [param.filetype] | <code>string</code> | <code>&quot;js&quot;</code> | ABI file type, js or wasm. Default is js. |
+| senderInfo | <code>Object</code> |  | The sender |
+| senderInfo.account | <code>string</code> |  | sender's account |
+| senderInfo.privateKey | <code>string</code> \| <code>Buffer</code> |  | sender's privateKey |
 
 <a name="Contract.callContract"></a>
 
