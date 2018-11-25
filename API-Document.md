@@ -41,6 +41,7 @@
     * [.Wallet](#BottosWalletSDK+Wallet)
     * [.Contract](#BottosWalletSDK+Contract)
     * [.setBaseUrl(baseUrl)](#BottosWalletSDK+setBaseUrl)
+    * [.updateChainId()](#BottosWalletSDK+updateChainId)
 
 <a name="new_BottosWalletSDK_new"></a>
 
@@ -88,6 +89,12 @@ See [Contract](#Contract).
 | --- | --- | --- |
 | baseUrl | <code>string</code> | The baseUrl used in request. |
 
+<a name="BottosWalletSDK+updateChainId"></a>
+
+### bottosWalletSDK.updateChainId()
+Update the chain_id manual.
+
+**Kind**: instance method of [<code>BottosWalletSDK</code>](#BottosWalletSDK)  
 <a name="Api"></a>
 
 ## Api : <code>object</code>
