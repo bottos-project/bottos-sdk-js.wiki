@@ -250,8 +250,8 @@ Deploy an abi.
     * [.recover(password, keyObject)](#Wallet.recover) ⇒ <code>Uint8Array</code>
     * [.getAccountInfo(account_name)](#Wallet.getAccountInfo) ⇒ <code>Promise.&lt;Object&gt;</code>
     * [.sendTransaction(params, privateKey)](#Wallet.sendTransaction) ⇒ <code>Promise.&lt;Object&gt;</code>
-    * [.stake(amount, senderInfo)](#Wallet.stake) ⇒ <code>Promise.&lt;Object&gt;</code>
-    * [.unstake(amount, senderInfo)](#Wallet.unstake) ⇒ <code>Promise.&lt;Object&gt;</code>
+    * [.stake(params, senderInfo)](#Wallet.stake) ⇒ <code>Promise.&lt;Object&gt;</code>
+    * [.unstake(params, senderInfo)](#Wallet.unstake) ⇒ <code>Promise.&lt;Object&gt;</code>
     * [.claim(amount, senderInfo)](#Wallet.claim) ⇒ <code>Promise.&lt;Object&gt;</code>
     * [.vote(delegate, senderInfo)](#Wallet.vote) ⇒ <code>Promise.&lt;Object&gt;</code>
     * [.cancelVote(delegate, senderInfo)](#Wallet.cancelVote) ⇒ <code>Promise.&lt;Object&gt;</code>
@@ -328,27 +328,31 @@ register account on chain
 
 <a name="Wallet.stake"></a>
 
-### Wallet.stake(amount, senderInfo) ⇒ <code>Promise.&lt;Object&gt;</code>
+### Wallet.stake(params, senderInfo) ⇒ <code>Promise.&lt;Object&gt;</code>
 **Kind**: static method of [<code>Wallet</code>](#Wallet)  
 
-| Param | Type |
-| --- | --- |
-| amount | <code>number</code> | 
-| senderInfo | <code>Object</code> | 
-| senderInfo.account | <code>string</code> | 
-| senderInfo.privateKey | <code>string</code> \| <code>Uint8Array</code> | 
+| Param | Type | Default | Description |
+| --- | --- | --- | --- |
+| params | <code>Object</code> |  |  |
+| params.amount | <code>number</code> |  |  |
+| [params.target] | <code>string</code> | <code>&quot;vote&quot;</code> | The target you want to stake for, can set to `vote`, `space` or `time`. |
+| senderInfo | <code>Object</code> |  |  |
+| senderInfo.account | <code>string</code> |  |  |
+| senderInfo.privateKey | <code>string</code> \| <code>Uint8Array</code> |  |  |
 
 <a name="Wallet.unstake"></a>
 
-### Wallet.unstake(amount, senderInfo) ⇒ <code>Promise.&lt;Object&gt;</code>
+### Wallet.unstake(params, senderInfo) ⇒ <code>Promise.&lt;Object&gt;</code>
 **Kind**: static method of [<code>Wallet</code>](#Wallet)  
 
-| Param | Type |
-| --- | --- |
-| amount | <code>number</code> | 
-| senderInfo | <code>Object</code> | 
-| senderInfo.account | <code>string</code> | 
-| senderInfo.privateKey | <code>string</code> \| <code>Uint8Array</code> | 
+| Param | Type | Default |
+| --- | --- | --- |
+| params | <code>Object</code> |  | 
+| params.amount | <code>number</code> |  | 
+| [params.source] | <code>string</code> | <code>&quot;vote&quot;</code> | 
+| senderInfo | <code>Object</code> |  | 
+| senderInfo.account | <code>string</code> |  | 
+| senderInfo.privateKey | <code>string</code> \| <code>Uint8Array</code> |  | 
 
 <a name="Wallet.claim"></a>
 
